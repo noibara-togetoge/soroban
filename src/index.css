@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-deep: #0b0f17;
+    --bg-card: #141a26;
+    --bg-elevated: #1c2434;
+    --accent-amber: #f59e0b;
+    --accent-birch: #d98a3c;
+    --accent-jade: #34d399;
+    --accent-cyan: #38bdf8;
+  }
+
+  html,
+  body {
+    font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    background-color: #0b0f17;
+    color: #f5f2ea;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile game cards */
+.game-panel {
+  background: linear-gradient(160deg, rgba(26, 33, 48, 0.94) 0%, rgba(16, 21, 32, 0.97) 100%);
+  border: 1px solid rgba(255, 240, 210, 0.08);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.game-panel-amber {
+  background: linear-gradient(155deg, rgba(46, 33, 18, 0.92) 0%, rgba(20, 22, 31, 0.96) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(251, 191, 36, 0.14);
+}
+
+.game-panel-jade {
+  background: linear-gradient(155deg, rgba(16, 42, 35, 0.92) 0%, rgba(15, 22, 30, 0.96) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(110, 231, 183, 0.14);
+}
+
+/* Tactile game button with 3D press feel */
+.btn-game {
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-game:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  color: #160e04;
+  box-shadow: 0 4px 0 #92400e, 0 8px 20px -4px rgba(245, 158, 11, 0.45);
+}
+.btn-amber:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn-amber:active:not(:disabled) {
+  box-shadow: 0 1px 0 #92400e, 0 3px 10px -2px rgba(245, 158, 11, 0.35);
+}
+
+.btn-jade {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #031f16;
+  box-shadow: 0 4px 0 #065f46, 0 8px 20px -4px rgba(16, 185, 129, 0.4);
+}
+.btn-jade:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn-jade:active:not(:disabled) {
+  box-shadow: 0 1px 0 #065f46, 0 3px 10px -2px rgba(16, 185, 129, 0.3);
+}
+
+.btn-slate {
+  background: linear-gradient(180deg, #273145 0%, #1d2536 100%);
+  color: #f3efe6;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 3px 0 #111622;
+}
+.btn-slate:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2f3b52 0%, #232d40 100%);
+}
+.btn-slate:active:not(:disabled) {
+  box-shadow: 0 1px 0 #111622;
+}
+
+/* Background subtle seigaiha / craft ambient glow */
+.dojo-bg {
+  background-color: #0b0f17;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(217, 138, 60, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(52, 211, 153, 0.08), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(56, 189, 248, 0.06), transparent 65%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.25s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 20, 30, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.5);
+}
